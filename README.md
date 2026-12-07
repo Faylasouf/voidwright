@@ -28,7 +28,7 @@ Voidwright combines a desktop-grade visual editor in the browser with a lightwei
 **Requirements:** Node.js 18+ and any modern WebGL2 browser (Chrome, Edge, Firefox, Safari).
 
 ```bash
-git clone https://github.com/<your-username>/voidwright.git
+git clone https://github.com/Faylasouf/voidwright.git
 cd voidwright
 node tools/serve.js
 ```
