@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+    <title>Voidwright Studio — Editor</title>
+    <link rel="stylesheet" href="./editor.css">
+  </head>
+  <body>
+    <div class="vw-ide" data-ide-root>
+      <header class="vw-toolbar">
+        <a class="vw-btn vw-project-pill" href="/hub/" title="Back to Voidwright Project Hub">← Hub</a>
+        <select class="vw-project-switcher" data-project-switcher aria-label="Switch local game project" title="Switch Game Project"></select>
+        <button type="button" data-ed-save-disk title="Save Scene to Local Disk (Ctrl+S)">Save</button>
+        <span class="vw-sep"></span>
+
+        <div class="vw-menu-wrap" data-menu-wrap="file">
+          <button type="button" data-menu-btn="file">File ▾</button>
+          <div class="vw-menu-pop" data-menu-pop="file" hidden>
+            <button type="button" class="vw-menu-item" data-menu-act="save-disk"><span>Save to Disk</span><span class="vw-kbd">Ctrl+S</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-menu-act="import-glb"><span>Import 3D Model (.glb/.gltf)</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="import-tex"><span>Import Texture (.png/.jpg)</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="import-aud"><span>Import Audio (.mp3/.wav)</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-menu-act="save-json"><span>Download .world.json</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="export-vwld"><span>Export Compiled .vwld</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-menu-act="open-viewer"><span>Open Standalone Viewer</span></button>
+          </div>
+        </div>
+
+        <div class="vw-menu-wrap" data-menu-wrap="edit">
+          <button type="button" data-menu-btn="edit">Edit ▾</button>
+          <div class="vw-menu-pop" data-menu-pop="edit" hidden>
+            <button type="button" class="vw-menu-item" data-ed-undo disabled><span>Undo</span><span class="vw-kbd">Ctrl+Z</span></button>
+            <button type="button" class="vw-menu-item" data-ed-redo disabled><span>Redo</span><span class="vw-kbd">Ctrl+Y</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-menu-act="dup"><span>Duplicate Selection</span><span class="vw-kbd">Ctrl+D</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="copy"><span>Copy</span><span class="vw-kbd">Ctrl+C</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="paste"><span>Paste</span><span class="vw-kbd">Ctrl+V</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="del"><span>Delete Selection</span><span class="vw-kbd">Del</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-ed-palette><span>Command Palette…</span><span class="vw-kbd">Ctrl+K</span></button>
+          </div>
+        </div>
+
+        <div class="vw-menu-wrap" data-menu-wrap="view">
+          <button type="button" data-menu-btn="view">View ▾</button>
+          <div class="vw-menu-pop" data-menu-pop="view" hidden>
+            <button type="button" class="vw-menu-item" data-ed-focus><span>Focus Selection</span><span class="vw-kbd">F</span></button>
+            <button type="button" class="vw-menu-item" data-ed-grid aria-pressed="true"><span>Toggle Ground Grid</span><span class="vw-kbd">G</span></button>
+            <button type="button" class="vw-menu-item" data-ed-hud aria-pressed="false"><span>Toggle Perf HUD</span><span class="vw-kbd">H</span></button>
+            <div class="vw-menu-sep"></div>
+            <button type="button" class="vw-menu-item" data-menu-act="toggle-left"><span>Toggle Hierarchy Panel</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="toggle-right"><span>Toggle Inspector Panel</span></button>
+            <button type="button" class="vw-menu-item" data-menu-act="toggle-bottom"><span>Toggle Bottom Drawer</span></button>
+          </div>
+        </div>
+
+        <span class="vw-sep"></span>
+
+        <div class="vw-seg" role="group" aria-label="Transform tool">
+          <button type="button" data-tool="select" aria-pressed="false" title="Select (Q)">Q</button>
+          <button type="button" data-tool="move" aria-pressed="true" title="Move — drag X/Y/Z arrows (W)">W</button>
+          <button type="button" data-tool="rotate" aria-pressed="false" title="Rotate — drag X/Y/Z arrows (E)">E</button>
+          <button type="button" data-tool="scale" aria-pressed="false" title="Scale — drag X/Y/Z arrows (R)">R</button>
+        </div>
+
+        <button type="button" data-ed-space title="Toggle World/Local space (X)">World</button>
+        <button type="button" data-ed-snap aria-pressed="false" title="Toggle Grid Snap">Snap</button>
+        <select data-ed-snap-step aria-label="Grid snap increment" title="Grid snap step" style="width:52px">
+          <option value="0.25">0.25</option>
+          <option value="0.5">0.5</option>
+          <option value="1" selected>1.0</option>
+          <option value="2">2.0</option>
+        </select>
+
+        <select data-cam-preset aria-label="Camera angle preset" style="max-width:96px">
+          <option value="">Cam…</option>
+        </select>
+
+        <span class="vw-spacer"></span>
+
+        <div class="vw-seg" role="group" aria-label="Play mode transport">
+          <button type="button" data-ed-play aria-pressed="false" title="Play / Pause scripts & physics (Space)">▶ Play</button>
+          <button type="button" data-ed-stop disabled title="Stop & Restore Pre-Play Scene">■ Stop</button>
+        </div>
+
+        <input type="file" accept=".glb,.gltf" data-ed-glb-input hidden>
+        <input type="file" accept="image/png,image/jpeg,image/webp" data-ed-tex-input hidden>
+        <input type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/webm,.mp3,.wav,.ogg" data-ed-aud-input hidden>
+        <input type="file" accept=".js,text/javascript" data-ed-js-input hidden>
+      </header>
+
+      <aside class="vw-panel left">
+        <div class="vw-panel-header">
+          <span>Hierarchy <span class="vw-badge" data-entity-count>0</span></span>
+          <button type="button" class="vw-panel-collapse-btn" data-collapse-left title="Collapse Hierarchy Panel">◂</button>
+        </div>
+        <div class="vw-panel-body" data-outliner-panel>
+          <div class="vw-outliner-tools">
+            <div class="vw-add-row">
+              <button type="button" data-add-prim="sphere">+Sphere</button>
+              <button type="button" data-add-prim="box">+Box</button>
+              <button type="button" data-add-prim="torus">+Ring</button>
+              <button type="button" data-add-empty title="Add Empty Group/Pivot">+Empty</button>
+            </div>
+            <div class="vw-add-row">
+              <button type="button" data-add-camera title="Add Attachable Camera">+Cam</button>
+              <button type="button" data-add-light="sun" title="Add Directional Sun Light">+Sun</button>
+              <button type="button" data-add-light="point" title="Add Point Lamp">+Point</button>
+              <button type="button" data-add-light="spot" title="Add Spotlight">+Spot</button>
+            </div>
+            <select data-add-prefab aria-label="Add prefab">
+              <option value="">+ Add Prefab… (or Right-Click)</option>
+            </select>
+            <div class="vw-filter-row">
+              <input type="search" data-outliner-search placeholder="Search scene…">
+              <select data-outliner-filter aria-label="Filter primitive">
+                <option value="">All</option>
+                <option value="sphere">Sphere</option>
+                <option value="box">Box</option>
+                <option value="torus">Ring</option>
+                <option value="mesh">Mesh</option>
+              </select>
+            </div>
+          </div>
+          <ul class="vw-tree" data-entity-list></ul>
+        </div>
+      </aside>
+
+      <main class="vw-viewport" id="viewport" data-viewport>
+        <canvas data-engine-canvas aria-label="Voidwright editor viewport"></canvas>
+        <button type="button" class="vw-edge-expand left" data-expand-left title="Expand Hierarchy">▸</button>
+        <button type="button" class="vw-edge-expand right" data-expand-right title="Expand Inspector">◂</button>
+        <div class="vw-vp-overlay">
+          <span class="vw-vp-pill" data-vp-mode-pill>EDIT</span>
+          <span class="vw-vp-pill" data-vp-tool-pill>MOVE · WORLD</span>
+          <span class="vw-vp-pill" data-vp-sel-pill>0 selected</span>
+        </div>
+        <div class="vw-toast" data-toast hidden></div>
+      </main>
+
+      <aside class="vw-panel right">
+        <div class="vw-panel-header" style="padding:0 6px 0 0;background:var(--bg-2)">
+          <div class="vw-tabs" role="tablist" style="border-bottom:none;flex:1">
+            <button type="button" class="vw-tab active" data-insp-tab="entity">Entity</button>
+            <button type="button" class="vw-tab" data-insp-tab="materials">Materials</button>
+            <button type="button" class="vw-tab" data-insp-tab="world">World</button>
+          </div>
+          <button type="button" class="vw-panel-collapse-btn" data-collapse-right title="Collapse Inspector Panel">▸</button>
+        </div>
+        <div class="vw-panel-body" data-inspector></div>
+      </aside>
+
+      <section class="vw-bottom">
+        <div class="vw-bottom-bar">
+          <div class="vw-tabs" style="border-bottom:none">
+            <button type="button" class="vw-tab active" data-bot-tab="console">
+              Console <span class="vw-badge" data-console-badge>0</span>
+            </button>
+            <button type="button" class="vw-tab" data-bot-tab="assets">Assets</button>
+            <button type="button" class="vw-tab" data-bot-tab="audio">Audio Studio</button>
+            <button type="button" class="vw-tab" data-bot-tab="scripts">Scripts</button>
+            <button type="button" class="vw-tab" data-bot-tab="audit">
+              Scene Audit <span class="vw-badge" data-audit-badge>OK</span>
+            </button>
+          </div>
+          <button type="button" data-bot-toggle title="Collapse/Expand Drawer">▾</button>
+        </div>
+        <div class="vw-bottom-body" data-bottom-body></div>
+      </section>
+
+      <footer class="vw-status">
+        <span>Voidwright Studio v4.1</span>
+        <span>Tool: <strong data-st-tool>Move</strong></span>
+        <span>Snap: <strong data-st-snap>Off</strong></span>
+        <span>Budget: <strong data-st-budget>OK</strong></span>
+        <span style="margin-left:auto">Right-Click Hierarchy/Assets · Drag X/Y/Z · Ctrl+S Save · Ctrl+K Cmds</span>
+      </footer>
+    </div>
+
+    <div class="vw-loading-overlay" data-loading-overlay hidden>
+      <div class="vw-loading-card">
+        <div class="vw-spinner"></div>
+        <div class="vw-loading-title" data-loading-title>Loading Project…</div>
+        <div class="vw-loading-sub" data-loading-sub>Preparing scene, materials, and WebGL2 resources</div>
+      </div>
+    </div>
+
+    <div class="vw-modal-backdrop" data-palette-modal hidden>
+      <div class="vw-palette" role="dialog" aria-label="Command Palette">
+        <input type="text" data-palette-input placeholder="Type a command (e.g. 'save', 'folder', 'camera', 'script', 'sun')…">
+        <ul class="vw-palette-list" data-palette-list></ul>
+      </div>
+    </div>
+
+    <div class="vw-ctx-menu" data-ctx-menu hidden></div>
+
+    <script type="module" src="./editor.js"></script>
+  </body>
+</html>

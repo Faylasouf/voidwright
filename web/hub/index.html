@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+    <title>Voidwright Studio — Project Hub</title>
+    <link rel="stylesheet" href="/hub/hub.css">
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header class="hub-hero">
+        <div class="hub-hero-inner">
+          <div class="hub-brand-block">
+            <div class="hub-logo" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+                <defs>
+                  <linearGradient id="vwLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#22d3ee"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="32" height="32" rx="9" fill="#11131e" stroke="url(#vwLogoGrad)" stroke-width="1.6"/>
+                <path d="M10 11.5L18 25.5L26 11.5" stroke="url(#vwLogoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18" cy="11.5" r="2.2" fill="#22d3ee"/>
+              </svg>
+            </div>
+            <div class="hub-brand-text">
+              <div class="hub-title-row">
+                <h1 class="hub-title">Voidwright Studio</h1>
+                <span class="hub-engine-badge">Open-Source Local Game Engine</span>
+              </div>
+              <p class="hub-subtitle">Manage local 3D game projects on disk and launch scenes in the Studio IDE.</p>
+            </div>
+          </div>
+
+          <div class="hub-hero-actions">
+            <a class="hub-btn hub-btn-ghost" href="/viewer" title="Launch standalone Voidwright Viewer">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M5 3.5L12.5 8L5 12.5V3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+              <span>Viewer</span>
+            </a>
+            <button type="button" class="hub-btn hub-btn-primary" data-open-new-project>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M8 3.25V12.75M3.25 8H12.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>+ New Game Project</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="hub-main">
+        <section class="hub-controls" aria-label="Search and filter local projects">
+          <div class="hub-search-wrap">
+            <svg class="hub-search-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              class="hub-search-input"
+              data-project-search
+              placeholder="Search local games by name, slug, or description…"
+              aria-label="Search local games"
+              autocomplete="off"
+            >
+            <kbd class="hub-kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="hub-filter-group">
+            <div class="hub-select-wrap">
+              <label class="hub-sr-only" for="hub-template-filter">Filter by template</label>
+              <select id="hub-template-filter" class="hub-select" data-template-filter>
+                <option value="">All Templates</option>
+                <option value="empty-3d">Empty 3D</option>
+                <option value="space-arena">Space Arena</option>
+                <option value="action-sandbox">Action Sandbox</option>
+                <option value="fps-room">FPS Room</option>
+              </select>
+            </div>
+
+            <div class="hub-select-wrap">
+              <label class="hub-sr-only" for="hub-project-sort">Sort projects</label>
+              <select id="hub-project-sort" class="hub-select" data-project-sort>
+                <option value="recent">Sort: Last Modified</option>
+                <option value="name">Sort: Name (A–Z)</option>
+                <option value="scenes">Sort: Most Scenes</option>
+              </select>
+            </div>
+
+            <button type="button" class="hub-btn hub-btn-icon" data-refresh-projects title="Refresh local projects from disk" aria-label="Refresh projects">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M13.25 8A5.25 5.25 0 1 1 11.7 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M11.75 1.9V4.5H9.15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <div class="hub-section-meta">
+          <div class="hub-section-heading">
+            <h2>Local Projects</h2>
+            <span class="hub-count-pill" data-project-count>0</span>
+          </div>
+          <span class="hub-disk-hint" data-api-status>Connected to local workspace</span>
+        </div>
+
+        <section class="hub-project-grid" data-project-grid aria-live="polite"></section>
+      </main>
+
+      <footer class="hub-footer">
+        <span>Voidwright Studio · 100% Local WebGL2 Engine</span>
+        <span class="hub-footer-shortcuts">Press <kbd>N</kbd> for New Project · <kbd>/</kbd> to Search</span>
+      </footer>
+    </div>
+
+    <!-- New Game Project Modal -->
+    <div class="hub-modal-backdrop" data-new-project-modal hidden>
+      <div class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="new-project-title">
+        <div class="hub-modal-header">
+          <div>
+            <h2 id="new-project-title">Create New Game Project</h2>
+            <p class="hub-modal-subtitle">Scaffold a self-contained Voidwright project folder on disk with starter scenes and scripts.</p>
+          </div>
+          <button type="button" class="hub-modal-close" data-close-modal aria-label="Close dialog">✕</button>
+        </div>
+
+        <form class="hub-modal-form" data-new-project-form>
+          <div class="hub-form-row">
+            <label class="hub-label" for="project-name-input">
+              Project Name <span class="hub-required">*</span>
+            </label>
+            <input
+              id="project-name-input"
+              name="name"
+              type="text"
+              class="hub-input"
+              data-project-name
+              placeholder="e.g. Nebula Drifter"
+              maxlength="64"
+              required
+              autocomplete="off"
+            >
+            <div class="hub-field-hint">
+              Folder slug: <code data-slug-preview>untitled-game</code>
+            </div>
+          </div>
+
+          <div class="hub-form-row">
+            <label class="hub-label" for="project-desc-input">Description</label>
+            <textarea
+              id="project-desc-input"
+              name="description"
+              class="hub-textarea"
+              data-project-description
+              rows="2"
+              maxlength="240"
+              placeholder="Short summary of your game, genre, or prototype goals…"
+            ></textarea>
+          </div>
+
+          <div class="hub-form-row">
+            <span class="hub-label">Starter Template</span>
+            <input type="hidden" name="template" value="empty-3d" data-selected-template>
+            <div class="hub-template-grid" role="radiogroup" aria-label="Project template">
+              <button type="button" class="hub-template-card is-selected" data-template-card="empty-3d" role="radio" aria-checked="true">
+                <div class="hub-template-art hub-art-empty" aria-hidden="true">
+                  <svg viewBox="0 0 120 64" fill="none">
+                    <path d="M10 52L60 36L110 52" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.2"/>
+                    <path d="M26 57L60 44L94 57" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1"/>
+                    <path d="M60 14L75 22.5V39.5L60 48L45 39.5V22.5L60 14Z" stroke="#a5b4fc" stroke-width="1.6" fill="#6366f1" fill-opacity="0.16"/>
+                    <path d="M60 31V48M60 31L75 22.5M60 31L45 22.5" stroke="#22d3ee" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <div class="hub-template-info">
+                  <div class="hub-template-head">
+                    <strong>Empty 3D</strong>
+                    <span class="hub-template-check" aria-hidden="true">✓</span>
+                  </div>
+                  <p>Minimal studio floor, directional sun, and clean starter camera.</p>
+                </div>
+              </button>
+
+              <button type="button" class="hub-template-card" data-template-card="space-arena" role="radio" aria-checked="false">
+                <div class="hub-template-art hub-art-space" aria-hidden="true">
+                  <svg viewBox="0 0 120 64" fill="none">
+                    <circle cx="22" cy="18" r="1.4" fill="#e2e8f0"/>
+                    <circle cx="96" cy="14" r="1.2" fill="#22d3ee"/>
+                    <circle cx="102" cy="46" r="1.3" fill="#a5b4fc"/>
+                    <ellipse cx="60" cy="34" rx="34" ry="11" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" transform="rotate(-12 60 34)"/>
+                    <circle cx="60" cy="32" r="12" fill="#4f46e5" fill-opacity="0.38" stroke="#818cf8" stroke-width="1.6"/>
+                    <circle cx="88" cy="24" r="3.5" fill="#22d3ee"/>
+                  </svg>
+                </div>
+                <div class="hub-template-info">
+                  <div class="hub-template-head">
+                    <strong>Space Arena</strong>
+                    <span class="hub-template-check" aria-hidden="true">✓</span>
+                  </div>
+                  <p>Deep-space nebula sky, orbital ring landmarks, and thruster-ready space.</p>
+                </div>
+              </button>
+
+              <button type="button" class="hub-template-card" data-template-card="action-sandbox" role="radio" aria-checked="false">
+                <div class="hub-template-art hub-art-sandbox" aria-hidden="true">
+                  <svg viewBox="0 0 120 64" fill="none">
+                    <rect x="16" y="42" width="88" height="10" rx="3" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="1.3"/>
+                    <rect x="28" y="24" width="22" height="18" rx="3" fill="#6366f1" fill-opacity="0.28" stroke="#818cf8" stroke-width="1.4"/>
+                    <circle cx="76" cy="30" r="11" fill="#22d3ee" fill-opacity="0.24" stroke="#22d3ee" stroke-width="1.5"/>
+                    <path d="M52 20L63 14L66 24" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="hub-template-info">
+                  <div class="hub-template-head">
+                    <strong>Action Sandbox</strong>
+                    <span class="hub-template-check" aria-hidden="true">✓</span>
+                  </div>
+                  <p>Physics testbed with platforms, colliders, and interactive props.</p>
+                </div>
+              </button>
+
+              <button type="button" class="hub-template-card" data-template-card="fps-room" role="radio" aria-checked="false">
+                <div class="hub-template-art hub-art-fps" aria-hidden="true">
+                  <svg viewBox="0 0 120 64" fill="none">
+                    <rect x="20" y="10" width="80" height="44" rx="2" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.3"/>
+                    <rect x="38" y="20" width="44" height="24" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="1.3" fill="#f43f5e" fill-opacity="0.1"/>
+                    <path d="M20 10L38 20M100 10L82 20M20 54L38 44M100 54L82 44" stroke="#64748b" stroke-opacity="0.5" stroke-width="1.1"/>
+                    <circle cx="60" cy="32" r="4" stroke="#22d3ee" stroke-width="1.3"/>
+                    <path d="M60 25V27.5M60 36.5V39M53 32H55.5M64.5 32H67" stroke="#22d3ee" stroke-width="1.3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="hub-template-info">
+                  <div class="hub-template-head">
+                    <strong>FPS Room</strong>
+                    <span class="hub-template-check" aria-hidden="true">✓</span>
+                  </div>
+                  <p>Enclosed lit level geometry with cover blocks and eye-height camera.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="hub-modal-footer">
+            <button type="button" class="hub-btn hub-btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="hub-btn hub-btn-primary" data-submit-project>Create Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="hub-modal-backdrop" data-delete-modal hidden>
+      <div class="hub-modal hub-modal-sm" role="dialog" aria-modal="true" aria-labelledby="delete-project-title">
+        <div class="hub-modal-header">
+          <div>
+            <h2 id="delete-project-title">Delete Project</h2>
+            <p class="hub-modal-subtitle">This removes the project directory from disk and cannot be undone.</p>
+          </div>
+          <button type="button" class="hub-modal-close" data-cancel-delete aria-label="Close dialog">✕</button>
+        </div>
+        <div class="hub-delete-body">
+          <p>Are you sure you want to permanently delete <strong data-delete-target-name>this project</strong>?</p>
+        </div>
+        <div class="hub-modal-footer">
+          <button type="button" class="hub-btn hub-btn-ghost" data-cancel-delete>Cancel</button>
+          <button type="button" class="hub-btn hub-btn-danger" data-confirm-delete>Delete Project</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div class="hub-toast" data-hub-toast role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/hub/hub.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "format": "voidwright-world",
+  "version": "1.0",
+  "meta": {
+    "name": "Golden Horizon",
+    "author": "Voidwright",
+    "description": "Warm desert sunset sky with drifting golden dust motes. Empty scene ready for imports.",
+    "tags": ["sunset", "desert", "warm", "empty-starter"],
+    "worldId": "223e4567-e89b-12d3-a456-426614174001",
+    "version": "1.0.0",
+    "authorId": "voidwright-core",
+    "license": "CC0-1.0",
+    "engineMin": "1.0",
+    "recommendedTier": "medium"
+  },
+  "extensions": {},
+  "sky": {
+    "seed": 4096,
+    "baseColor": "#1d1324",
+    "nebula": {
+      "colors": ["#d96b38", "#f2b35e"],
+      "density": 0.85,
+      "scale": 1.8
+    }
+  },
+  "stars": {
+    "seed": 2048,
+    "count": 1200,
+    "minRadius": 400,
+    "maxRadius": 1200,
+    "palette": ["#ffe6b3", "#ffd28a", "#fff7e6"],
+    "size": 1.6
+  },
+  "materials": [],
+  "meshes": [],
+  "entities": []
+}

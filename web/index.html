@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+    <title>Voidwright</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #05020f;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      body {
+        touch-action: none;
+        overscroll-behavior: none;
+      }
+
+      #app {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        background: #05020f;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      .webgl2-error,
+      .vw-shader-error {
+        position: absolute;
+        inset: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        margin: 0;
+        padding: 1rem;
+        color: #ffdfe8;
+        background: rgba(16, 4, 24, 0.92);
+        overflow: auto;
+        white-space: pre-wrap;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .webgl2-error {
+        display: grid;
+        place-items: center;
+        color: #fff;
+        text-align: center;
+      }
+
+      .vw-debug-hud {
+        position: absolute;
+        top: calc(env(safe-area-inset-top) + 10px);
+        left: calc(env(safe-area-inset-left) + 10px);
+        min-width: 164px;
+        padding: 8px 10px;
+        border: 1px solid rgba(196, 168, 255, 0.25);
+        border-radius: 6px;
+        background: rgba(8, 4, 20, 0.78);
+        color: #e9e1ff;
+        font-size: 11px;
+        line-height: 1.4;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .vw-debug-hud[hidden] {
+        display: none;
+      }
+
+      .vw-debug-hud-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .vw-debug-hud-label {
+        color: #9e8ec7;
+      }
+
+      .vw-debug-hud-value {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .vw-dev-bar {
+        position: absolute;
+        top: calc(env(safe-area-inset-top) + 10px);
+        right: calc(env(safe-area-inset-right) + 10px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        max-width: calc(100vw - 24px);
+        padding: 6px 8px;
+        border: 1px solid rgba(196, 168, 255, 0.25);
+        border-radius: 8px;
+        background: rgba(10, 8, 22, 0.78);
+        color: #ece6ff;
+        font-size: 11px;
+        backdrop-filter: blur(8px);
+      }
+
+      .vw-dev-title {
+        padding: 0 6px 0 2px;
+        color: #c5b4f5;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .vw-dev-bar select,
+      .vw-dev-bar button {
+        appearance: none;
+        border: 1px solid rgba(196, 168, 255, 0.28);
+        border-radius: 5px;
+        background: rgba(28, 22, 52, 0.85);
+        color: #f3eeff;
+        padding: 4px 8px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .vw-dev-bar button:hover,
+      .vw-dev-bar select:hover {
+        background: rgba(54, 42, 96, 0.92);
+        border-color: rgba(214, 192, 255, 0.55);
+      }
+
+      .vw-dev-bar button[aria-pressed="true"] {
+        background: rgba(114, 72, 212, 0.75);
+        border-color: rgba(214, 192, 255, 0.75);
+      }
+
+      .vw-toast {
+        position: absolute;
+        left: 50%;
+        bottom: calc(env(safe-area-inset-bottom) + 16px);
+        transform: translateX(-50%);
+        max-width: min(620px, calc(100vw - 24px));
+        padding: 8px 12px;
+        border: 1px solid rgba(196, 168, 255, 0.35);
+        border-radius: 6px;
+        background: rgba(10, 8, 22, 0.88);
+        color: #f1ecff;
+        font-size: 12px;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .vw-toast[data-kind="error"] {
+        border-color: rgba(255, 110, 130, 0.7);
+        color: #ffd7de;
+      }
+
+      .vw-toast[hidden] {
+        display: none;
+      }
+
+      #app.vw-drop-active::after {
+        content: "Drop .vwld, .world.json, or .glb / .gltf";
+        position: absolute;
+        inset: 14px;
+        display: grid;
+        place-items: center;
+        border: 2px dashed rgba(196, 168, 255, 0.75);
+        border-radius: 12px;
+        background: rgba(12, 6, 28, 0.65);
+        color: #ffffff;
+        font-size: 15px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas data-engine-canvas aria-label="Voidwright canvas"></canvas>
+      <div class="vw-dev-bar" data-dev-bar>
+        <span class="vw-dev-title" data-world-name>Home nebula</span>
+        <select data-world-select aria-label="Switch compiled world preset">
+          <option value="">Load preset…</option>
+          <option value="/worlds/home-nebula.vwld">Home Nebula (.vwld)</option>
+          <option value="/worlds/golden-horizon.vwld">Golden Horizon (.vwld)</option>
+          <option value="/worlds/abyssal-depths.vwld">Abyssal Depths (.vwld)</option>
+          <option value="/worlds/nebula-drift.vwld">Nebula Drift — G1 Game (.vwld)</option>
+        </select>
+        <button type="button" data-btn-import>Import World</button>
+        <button type="button" data-btn-import-model>Import 3D (.glb)</button>
+        <button type="button" data-btn-set-default>Set Default</button>
+        <button type="button" data-btn-reset>Reset Starter</button>
+        <button type="button" data-btn-grid aria-pressed="true">Grid (G)</button>
+        <button type="button" data-btn-hud aria-pressed="false">HUD (H)</button>
+        <a href="/editor/index.html" style="text-decoration:none;border:1px solid rgba(196,168,255,0.45);border-radius:5px;background:rgba(114,72,212,0.55);color:#fff;padding:4px 8px;font:inherit">Editor</a>
+        <input type="file" accept=".vwld,.json,.world.json,application/json,application/octet-stream" data-file-input hidden>
+        <input type="file" accept=".glb,.gltf" data-model-input hidden>
+      </div>
+      <div class="vw-toast" data-toast role="status" hidden></div>
+    </main>
+    <script type="module" src="./viewer.js"></script>
+  </body>
+</html>

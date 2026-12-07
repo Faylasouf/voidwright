@@ -1,0 +1,59 @@
+{
+  "format": "voidwright-world",
+  "version": "1.0",
+  "meta": {
+    "name": "Nebula Drift",
+    "author": "Voidwright",
+    "description": "Pilot a starfighter through an asteroid field to harvest eight glowing nebula crystals.",
+    "tags": ["game", "g1", "space", "arcade"],
+    "worldId": "423e4567-e89b-12d3-a456-426614174009",
+    "version": "1.0.0",
+    "authorId": "voidwright-core",
+    "license": "CC0-1.0",
+    "engineMin": "1.0",
+    "recommendedTier": "medium"
+  },
+  "extensions": {},
+  "sky": {
+    "seed": 104729,
+    "baseColor": "#050714",
+    "nebula": {
+      "colors": ["#3c1d8c", "#9c2274"],
+      "density": 0.82,
+      "scale": 2.3
+    }
+  },
+  "stars": {
+    "seed": 104729,
+    "count": 6000,
+    "minRadius": 450,
+    "maxRadius": 1350,
+    "palette": ["#e6f0ff", "#ffffff", "#d8c8ff", "#ffdcb8"],
+    "size": 2.0
+  },
+  "materials": [
+    { "id": "mat-ship", "kind": "lit", "color": "#4fd1ff", "roughness": 0.35 },
+    { "id": "mat-sun", "kind": "emissive", "color": "#ffdd88", "roughness": 0.2 },
+    { "id": "mat-asteroid", "kind": "lit", "color": "#6e657a", "roughness": 0.92 },
+    { "id": "mat-crystal", "kind": "emissive", "color": "#5efce8", "roughness": 0.15 }
+  ],
+  "meshes": [],
+  "entities": [
+    { "id": "player-ship", "name": "Starfighter", "prim": "box", "material": "mat-ship", "position": [0, 0, 0], "scale": [1.0, 0.5, 1.8] },
+    { "id": "sun", "name": "Nebula Sun", "prim": "sphere", "detail": 3, "material": "mat-sun", "position": [0, 24, -46], "scale": 5.5, "light": { "color": "#fff2cc", "intensity": 2.2 }, "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 0.15 }] },
+    { "id": "asteroid-1", "name": "Asteroid 1", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [18, 2, -12], "scale": 2.1, "behaviours": [{ "type": "spin", "axis": [0.3, 1, 0.2], "speed": 0.4 }, { "type": "orbit", "center": [0, 0, 0], "speed": 0.14, "phase": 0.0 }] },
+    { "id": "asteroid-2", "name": "Asteroid 2", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [-20, -3, -15], "scale": 2.4, "behaviours": [{ "type": "spin", "axis": [0.2, -1, 0.3], "speed": 0.35 }, { "type": "orbit", "center": [0, 0, 0], "speed": -0.12, "phase": 1.05 }] },
+    { "id": "asteroid-3", "name": "Asteroid 3", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [24, -2, 16], "scale": 2.6, "behaviours": [{ "type": "spin", "axis": [-0.3, 1, 0.1], "speed": 0.42 }, { "type": "orbit", "center": [0, 0, 0], "speed": 0.10, "phase": 2.1 }] },
+    { "id": "asteroid-4", "name": "Asteroid 4", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [-22, 4, 18], "scale": 2.0, "behaviours": [{ "type": "spin", "axis": [0.4, 0.8, -0.2], "speed": 0.38 }, { "type": "orbit", "center": [0, 0, 0], "speed": -0.11, "phase": 3.15 }] },
+    { "id": "asteroid-5", "name": "Asteroid 5", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [4, 7, -26], "scale": 2.2, "behaviours": [{ "type": "spin", "axis": [0.2, -0.9, 0.3], "speed": 0.5 }, { "type": "orbit", "center": [0, 0, 0], "speed": 0.13, "phase": 4.2 }] },
+    { "id": "asteroid-6", "name": "Asteroid 6", "prim": "sphere", "detail": 2, "material": "mat-asteroid", "position": [-6, -6, 26], "scale": 2.3, "behaviours": [{ "type": "spin", "axis": [-0.4, 0.7, 0.4], "speed": 0.32 }, { "type": "orbit", "center": [0, 0, 0], "speed": -0.10, "phase": 5.25 }] },
+    { "id": "crystal-1", "name": "Crystal 1", "prim": "box", "material": "mat-crystal", "position": [0, 0, -10], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 0.0 }] },
+    { "id": "crystal-2", "name": "Crystal 2", "prim": "box", "material": "mat-crystal", "position": [10, 1, -8], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 0.78 }] },
+    { "id": "crystal-3", "name": "Crystal 3", "prim": "box", "material": "mat-crystal", "position": [14, 0, 2], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 1.57 }] },
+    { "id": "crystal-4", "name": "Crystal 4", "prim": "box", "material": "mat-crystal", "position": [9, -1, 12], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 2.35 }] },
+    { "id": "crystal-5", "name": "Crystal 5", "prim": "box", "material": "mat-crystal", "position": [0, 1, 16], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 3.14 }] },
+    { "id": "crystal-6", "name": "Crystal 6", "prim": "box", "material": "mat-crystal", "position": [-10, 2, 11], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 3.92 }] },
+    { "id": "crystal-7", "name": "Crystal 7", "prim": "box", "material": "mat-crystal", "position": [-14, -1, -2], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 4.71 }] },
+    { "id": "crystal-8", "name": "Crystal 8", "prim": "box", "material": "mat-crystal", "position": [-9, 1, -12], "scale": [0.5, 1.2, 0.5], "behaviours": [{ "type": "spin", "axis": [0, 1, 0], "speed": 1.6 }, { "type": "bob", "axis": [0, 1, 0], "amplitude": 0.5, "speed": 2.0, "phase": 5.49 }] }
+  ]
+}
